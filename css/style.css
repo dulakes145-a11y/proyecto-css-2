@@ -1,0 +1,467 @@
+/*! HTML5 Boilerplate v9.0.1 | MIT License | https://html5boilerplate.com/ */
+
+/* main.css 3.0.0 | MIT License | https://github.com/h5bp/main.css#readme */
+/*
+ * What follows is the result of much research on cross-browser styling.
+ * Credit left inline and big thanks to Nicolas Gallagher, Jonathan Neal,
+ * Kroc Camen, and the H5BP dev community and team.
+ */
+
+/* ==========================================================================
+   Base styles: opinionated defaults
+   ========================================================================== */
+
+html {
+  color: #222;
+  font-size: 1em;
+  line-height: 1.4;
+}
+
+/*
+ * Remove text-shadow in selection highlight:
+ * https://twitter.com/miketaylr/status/12228805301
+ *
+ * Customize the background color to match your design.
+ */
+
+::-moz-selection {
+  background: #b3d4fc;
+  text-shadow: none;
+}
+
+::selection {
+  background: #b3d4fc;
+  text-shadow: none;
+}
+
+/*
+ * A better looking default horizontal rule
+ */
+
+hr {
+  display: block;
+  height: 1px;
+  border: 0;
+  border-top: 1px solid #ccc;
+  margin: 1em 0;
+  padding: 0;
+}
+
+/*
+ * Remove the gap between audio, canvas, iframes,
+ * images, videos and the bottom of their containers:
+ * https://github.com/h5bp/html5-boilerplate/issues/440
+ */
+
+audio,
+canvas,
+iframe,
+img,
+svg,
+video {
+  vertical-align: middle;
+}
+
+/*
+ * Remove default fieldset styles.
+ */
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * Allow only vertical resizing of textareas.
+ */
+
+textarea {
+  resize: vertical;
+}
+
+/* ==========================================================================
+   Author's custom styles
+   ========================================================================== */
+
+/* ==========================================================================
+   Helper classes
+   ========================================================================== */
+
+/*
+ * Hide visually and from screen readers
+ */
+
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+/*
+ * Hide only visually, but have it available for screen readers:
+ * https://snook.ca/archives/html_and_css/hiding-content-for-accessibility
+ *
+ * 1. For long content, line feeds are not interpreted as spaces and small width
+ *    causes content to wrap 1 word per line:
+ *    https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe
+ */
+
+.visually-hidden {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+  /* 1 */
+}
+
+/*
+ * Extends the .visually-hidden class to allow the element
+ * to be focusable when navigated to via the keyboard:
+ * https://www.drupal.org/node/897638
+ */
+
+.visually-hidden.focusable:active,
+.visually-hidden.focusable:focus {
+  clip: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  position: static;
+  white-space: inherit;
+  width: auto;
+}
+
+/*
+ * Hide visually and from screen readers, but maintain layout
+ */
+
+.invisible {
+  visibility: hidden;
+}
+
+/*
+ * Clearfix: contain floats
+ *
+ * The use of `table` rather than `block` is only necessary if using
+ * `::before` to contain the top-margins of child elements.
+ */
+
+.clearfix::before,
+.clearfix::after {
+  content: "";
+  display: table;
+}
+
+.clearfix::after {
+  clear: both;
+}
+
+/* ==========================================================================
+   EXAMPLE Media Queries for Responsive Design.
+   These examples override the primary ('mobile first') styles.
+   Modify as content requires.
+   ========================================================================== */
+
+@media only screen and (min-width: 35em) {
+  /* Style adjustments for viewports that meet the condition */
+}
+
+@media print,
+(-webkit-min-device-pixel-ratio: 1.25),
+(min-resolution: 1.25dppx),
+(min-resolution: 120dpi) {
+  /* Style adjustments for high resolution devices */
+}
+
+/* ==========================================================================
+   Print styles.
+   Inlined to avoid the additional HTTP request:
+   https://www.phpied.com/delay-loading-your-print-css/
+   ========================================================================== */
+
+@media print {
+
+  *,
+  *::before,
+  *::after {
+    background: #fff !important;
+    color: #000 !important;
+    /* Black prints faster */
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+  }
+
+  abbr[title]::after {
+    content: " (" attr(title) ")";
+  }
+
+  /*
+   * Don't show links that are fragment identifiers,
+   * or use the `javascript:` pseudo protocol
+   */
+  a[href^="#"]::after,
+  a[href^="javascript:"]::after {
+    content: "";
+  }
+
+  pre {
+    white-space: pre-wrap !important;
+  }
+
+  pre,
+  blockquote {
+    border: 1px solid #999;
+    page-break-inside: avoid;
+  }
+
+  tr,
+  img {
+    page-break-inside: avoid;
+  }
+
+  p,
+  h2,
+  h3 {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+}
+
+/*
+* commence le css de la page 
+*/
+
+body {
+  margin: 0;
+  background-image: url('../img/background.png');
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 80vh;
+  /* largeur 100%, hauteur 80% de la vue */
+  background-color: rgb(33, 32, 32);
+  /* le bas de la page reste blanc */
+  min-height: 100vh;
+  /* s'assurer que le corps prend toute la hauteur de la fenêtre */
+  position: relative;
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  /* ancrée en bas */
+  right: 0;
+  /* alignée à droite */
+  width: 1100px;
+  /* taille plus grande, tu peux ajuster */
+  height: 700px;
+  /* taille plus grande */
+  background-image: url("../img/content.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom right;
+  /* s’assure que l’image est bien en bas à droite */
+  z-index: 10;
+  pointer-events: none;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  right: 0;
+  width: 500px;
+  height: 500px;
+  background-image: url("../img/testimony.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom right;
+  opacity: 0.7;
+  z-index: 11;
+  /* plus haut que ::after */
+  pointer-events: none;
+}
+
+.my-section {
+  width: 500px;
+  /* pleine largeur (ou fixe : 1200px par exemple) */
+  height: 400px;
+  /* fixe la hauteur */
+  padding: 0px;
+  /* espace intérieur */
+}
+
+.slogan {
+  color: #fdfdfd;
+  /* bleu foncé */
+  font-weight: bold;
+  /* texte en gras */
+  font-size: 44px;
+  /* adapte la taille si besoin */
+  margin-top: 20px;
+  /* optionnel, espace autour */
+}
+
+p {
+  color: grey;
+}
+
+span {
+  color: white;
+}
+
+a {
+  color: grey;
+}
+
+.page {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+header {
+  display: flex;
+
+  padding: 20px 0;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  /* aligne verticalement */
+  gap: 100px;
+  /* espace entre GlowQueen et le menu */
+}
+
+header figure {
+  margin: 0;
+}
+
+header figure img {
+  width: 171px;
+}
+
+header figcaption {
+  display: none;
+}
+
+.menu {
+  position: absolute;
+  top: 20px;
+  right: 50px;
+  list-style: none;
+  display: flex;
+  gap: 100px;
+  margin: 0;
+  padding: 0;
+}
+
+.menu2 {
+  position: absolute;
+  top: 20px;
+  right: 50px;
+  list-style: none;
+  display: flex;
+  gap: 100px;
+  margin: 0;
+  padding: 0;
+}
+
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'AG Heading', sans-serif;
+}
+
+.button-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Bouton classique */
+.btn-darkblue {
+  background-color: #dd1a4e;
+  color: white;
+  padding: 12px 24px;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+/* Lien "Watch video" simple et propre */
+.watch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #ffffff;
+  /* texte bleu foncé */
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* Icône */
+.watch-link img {
+  width: 60px;
+  height: auto;
+  display: block;
+}
+
+.categories {
+  display: flex;
+
+}
+
+.categories article {
+
+  padding: 32px;
+}
+
+.categories article h3 {
+  color: var(--text-and-main-black, #424241);
+  font-family: Poppins;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  margin: 8px 0;
+}
+
+.categories article p {
+  color: var(--text-and-main-gray-2, #909090);
+  font-family: Poppins;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  font-weight: 300;
+  margin-bottom: 0;
+}
